@@ -180,13 +180,14 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   border-radius: var(--radius);
   aspect-ratio: 4/5; max-width: 300px; overflow: hidden; background: var(--white);
   box-shadow: 0 12px 48px rgba(19, 39, 63, 0.07);
+  padding: 14px;
   transition: transform 450ms var(--ease-soft), box-shadow 450ms var(--ease-soft);
 }
 .photo-frame:hover {
   transform: translateY(-3px);
 }
 .photo-frame img {
-  width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7);
+  width: 100%; height: 100%; object-fit: contain; object-position: center; filter: saturate(0.7);
   transition: filter 400ms var(--ease-soft), transform 500ms var(--ease-soft);
 }
 .photo-frame:hover img { filter: saturate(1); transform: scale(1.02); }
@@ -288,8 +289,10 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 .project-card:hover { box-shadow: 0 8px 32px rgba(19, 39, 63, 0.08); transform: translateY(-2px); }
 .project-image {
   display: block; overflow: hidden; aspect-ratio: 16/10;
+  background: var(--white); padding: 12px;
+  border-bottom: 1px solid var(--border);
 }
-.project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-soft); }
+.project-image img { width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 500ms var(--ease-soft); }
 .project-card:hover .project-image img { transform: scale(1.03); }
 .project-info { padding: 1.25rem 1.5rem 1.5rem; }
 .project-info .mono-label { display: flex; justify-content: space-between; align-items: center; }
@@ -368,10 +371,11 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 .journey-card-image {
   order: -1;
   display: block; width: 100%; aspect-ratio: 4/3;
-  overflow: hidden; margin: 0 0 0;
+  overflow: hidden; margin: 0; background: var(--white); padding: 12px;
+  border-bottom: 1px solid var(--border);
 }
 .journey-card-image img {
-  width: 100%; height: 100%; object-fit: cover; filter: saturate(0.6);
+  width: 100%; height: 100%; object-fit: contain; object-position: center; filter: saturate(0.6);
   transition: transform 450ms var(--ease-soft), filter 350ms var(--ease-soft);
 }
 .journey-card:hover .journey-card-image img { transform: scale(1.03); filter: saturate(1); }
@@ -456,8 +460,8 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 
 /* Carousel (project "see more") */
 .carousel-index { text-align: center; margin-bottom: 1rem; }
-.carousel-image { border-radius: var(--radius); aspect-ratio: 16/10; overflow: hidden; margin-bottom: 1.25rem; }
-.carousel-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-soft); }
+.carousel-image { border-radius: var(--radius); aspect-ratio: 16/10; overflow: hidden; margin-bottom: 1.25rem; background: var(--white); border: 1px solid var(--border); }
+.carousel-image img { width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 16px; box-sizing: border-box; transition: transform 500ms var(--ease-soft); }
 .carousel-info h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; letter-spacing: -0.01em; margin: 0.5rem 0 0.25rem; }
 .carousel-nav { display: flex; justify-content: space-between; margin-top: 1.5rem; }
 .carousel-nav button {
@@ -472,16 +476,17 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 @media (min-width: 780px) {
   .modal-panel { display: grid; grid-template-columns: 1fr 1fr; max-height: 88vh; }
 }
-.modal-media { position: relative; overflow: hidden; margin-bottom: 0; min-height: 260px; aspect-ratio: 16/9; }
+.modal-media { position: relative; overflow: hidden; margin-bottom: 0; min-height: 260px; aspect-ratio: 16/9; background: var(--white); }
 @media (min-width: 780px) {
   .modal-media { aspect-ratio: auto; height: 100%; min-height: 400px; }
 }
-.modal-media img { width: 100%; height: 100%; object-fit: cover; transition: opacity 300ms var(--ease); }
+.modal-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 20px; box-sizing: border-box; transition: opacity 300ms var(--ease); }
 .modal-media-nav {
   position: absolute; left: 0; right: 0; bottom: 0;
   display: flex; align-items: center; justify-content: space-between;
-  gap: 0.75rem; padding: 0.9rem 1rem;
-  background: linear-gradient(to top, rgba(19,39,63,0.55), rgba(19,39,63,0));
+  gap: 0.75rem; padding: 0.6rem 0.9rem;
+  background: rgba(19,39,63,0.9);
+  border-top: 1px solid var(--border);
 }
 .modal-media-nav span { color: var(--white); }
 .modal-media-nav button {
@@ -524,7 +529,7 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   display: flex; flex-direction: column;
 }
 .journey-modal-media img {
-  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  width: 100%; aspect-ratio: 4/3; object-fit: contain; object-position: center; padding: 16px; box-sizing: border-box;
 }
 .journey-modal-nav {
   display: flex; align-items: center; justify-content: center; gap: 1.25rem;
@@ -563,7 +568,7 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   .journey-modal-media {
     justify-content: space-between;
   }
-  .journey-modal-media img { aspect-ratio: auto; height: 100%; flex: 1; }
+  .journey-modal-media img { aspect-ratio: auto; height: 100%; width: 100%; flex: 1; }
   .journey-modal-nav--mobile { display: none; }
   .journey-modal-nav--desktop {
     display: flex; justify-content: flex-start; gap: 1rem; padding: 0; margin-top: 1.75rem;
