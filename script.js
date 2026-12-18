@@ -1,637 +1,437 @@
 /* =========================================================
-   Kimberly G. Urge — Data, Design & Direction
-   Project data, Journey data, rendering, carousels, modals
+   Kimberly G. Urge — Portfolio
+   Data-driven sections + small reusable "components".
+   Edit the DATA block to change content.
    ========================================================= */
 
-// ---------- 1. PROJECT DATA ----------
-// Edit this array to add / update projects. Sorted newest → oldest automatically.
-const projects = [
-  {
-    id: "firesight",
-    year: 2026,
-    title: "FireSight",
-    category: "GIS / DATA ANALYTICS / DECISION SUPPORT",
-    role: "Project Lead / Business Analytics",
-    description:
-      "A GIS-based system that analyzes historical fire incident data to help identify areas with higher fire risk and support fire prevention and response planning.",
-    tools: "Python • MySQL • GIS • Power BI • JavaScript",
-    problem:
-      "How can historical fire incident data help identify areas with higher fire risk?",
-    approach:
-      "Collected, cleaned, and analyzed historical fire incident data based on frequency, location, and severity. GIS-based visualization was then used to identify and classify fire risk across barangays.",
-    output:
-      "A GIS-based risk map and analytics dashboard designed to support fire prevention, incident monitoring, and response planning.",
-    learning:
-      "Learned how to combine business analytics, GIS, system development, and team coordination to build a solution for a real-world community problem.",
-    image:
-      "https://via.placeholder.com/900x600/DBD4CC/0F3B59?text=FIRESIGHT"
-  },
+/* ---------------------------- DATA ---------------------------- */
 
+// Real screenshots: put files in /assets/projects/ and list them in `images`.
+// `featured: true` projects appear on the main page; all appear in "View all projects".
+const PROJECTS = [
   {
-    id: "elementary-portal-cds",
-    year: 2025,
-    title: "Elementary Portal CDS",
-    category: "WEB DEVELOPMENT / EDUCATION / DATA ANALYTICS",
-    role: "Developer / Team Member / Business Analytics",
-    description:
-      "A web-based school information portal developed for Creative Dreams School that integrates student information and performance prediction using the Random Forest algorithm.",
-    tools: "PHP • MySQL • HTML • CSS • JavaScript • Random Forest",
-    problem:
-      "How can a school information portal help manage student information while providing insights into student academic performance?",
-    approach:
-      "Developed a web-based platform that organizes school-related information and incorporates student performance data for analysis and prediction using a machine learning approach.",
-    output:
-      "A school information portal with student-related information management and a performance prediction feature using the Random Forest algorithm.",
-    learning:
-      "Learned how web development and basic machine learning can be combined to create an information system that provides useful academic insights.",
-    image:
-      "https://via.placeholder.com/900x600/DBD4CC/0F3B59?text=ELEMENTARY+PORTAL"
+    id: 'firesight', no: '01', featured: true,
+    name: 'FireSight',
+    tagline: 'GIS-Based Fire Incident Reporting and Risk Prediction System',
+    category: 'GIS · Web & Mobile',
+    year: '2025–2026',
+    role: 'System Analyst & UI/UX Designer',
+    summary: 'A GIS-based platform designed to improve fire incident reporting, monitoring, and risk assessment for the Bureau of Fire Protection – Lian Fire Station.',
+    contributions: [
+      'Requirements analysis and user workflow design.',
+      'UI/UX design for mobile and web interfaces.',
+      'System documentation and process modeling.',
+      'Contribution to application development and GIS integration.',
+      'System testing and debugging.'
+    ],
+    stack: ['React Native (Expo)', 'TypeScript', 'PHP', 'MySQL', 'Leaflet / OpenStreetMap', 'Playwright', 'Apache JMeter', 'Maestro'],
+    images: []
   },
-
   {
-    id: "dampa-website",
-    year: 2025,
-    title: "Dampa Website",
-    category: "WEB DEVELOPMENT / BOOKING SYSTEM",
-    role: "Project Lead / Developer / Team Member",
-    description:
-      "A web-based booking and reservation system designed for Dampa sa Tabing Dagat Resort to help manage customer reservations and booking information.",
-    tools: "PHP • MySQL • HTML • CSS • JavaScript",
-    problem:
-      "How can a resort improve the management of customer bookings and reservations through a centralized web-based system?",
-    approach:
-      "Designed and developed a web-based platform where customers can access resort information and submit booking or reservation requests through a centralized system.",
-    output:
-      "A resort website with an integrated booking and reservation system for managing customer requests and reservation information.",
-    learning:
-      "Learned how to design a practical information system around a real business workflow while improving skills in web development and database integration.",
-    image:
-      "https://via.placeholder.com/900x600/DBD4CC/0F3B59?text=DAMPA+WEBSITE"
+    id: 'spartheon', no: '02', featured: true,
+    name: 'SPARTHEON',
+    tagline: 'Centralized Academic Intelligence Dashboard',
+    category: 'Data Dashboard · Analytics',
+    year: '2026',
+    role: null,
+    summary: 'A data-driven academic monitoring platform designed to help academic administrators understand student performance, course bottlenecks, and academic progression.',
+    contributions: ['Dashboard design.', 'Academic analytics.', 'Data visualization.', 'Decision support.'],
+    stack: ['HTML', 'JavaScript'],
+    images: []
   },
-
   {
-    id: "teleclinicmed",
-    year: 2025,
-    title: "TeleClinicMed",
-    category: "JAVA / CLINIC MANAGEMENT / INFORMATION SYSTEM",
-    role: "Project Lead / Developer / Team Member",
-    description:
-      "A clinic management system designed to support appointments, prescriptions, medicine sales, and internal communication between patients, doctors, and clinic staff.",
-    tools: "Java • MySQL",
-    problem:
-      "How can a digital clinic management system organize appointments, medical information, prescriptions, and medicine transactions?",
-    approach:
-      "Developed a centralized clinic management application that organizes different clinic processes and provides digital support for patient and staff interactions.",
-    output:
-      "A clinic management system supporting appointment scheduling, prescriptions, medicine sales, and internal clinic communication.",
-    learning:
-      "Learned how to structure a larger Java-based information system and translate real-world healthcare workflows into software features.",
-    image: "assets/teleclinic1.png",
-    images: [
-      "assets/teleclinic1.png",
-      "assets/teleclinic2.png",
-      "assets/teleclinic3.png"
-    ]
+    id: 'servenience', no: '03', featured: true,
+    name: 'ServeNience',
+    tagline: 'Digital Service Marketplace',
+    category: 'Business Analysis',
+    year: '2026',
+    role: 'Business Analysis & Project Development',
+    summary: 'A platform that simplifies service discovery and online booking by connecting customers with service providers.',
+    contributions: [
+      'Business analysis and market research.',
+      'Value proposition development.',
+      'Project planning and documentation.',
+      'Business presentation and feasibility assessment.'
+    ],
+    stack: [],
+    images: []
   },
-
   {
-    id: "vroomski-rents",
-    year: 2024,
-    title: "Vroomski Rents",
-    category: "JAVA / VEHICLE RENTAL / INFORMATION SYSTEM",
-    role: "Developer / Team Member",
-    description:
-      "A vehicle rental system designed to transform the traditional vehicle rental process into a more organized and efficient digital experience.",
-    tools: "Java • MySQL",
-    problem:
-      "How can a digital vehicle rental system make the rental process more organized, efficient, and convenient?",
-    approach:
-      "Developed a vehicle rental application that digitally manages vehicle-related rental processes and organizes information needed for transactions.",
-    output:
-      "A digital vehicle rental system designed to streamline vehicle rental management and provide a more efficient user experience.",
-    learning:
-      "Learned how to translate a traditional business process into a functional information system while strengthening Java development and system design skills.",
-    image: "assets/vroomski1.png",
-    images: [
-      "assets/vroomski1.png",
-      "assets/vroomski2.png",
-      "assets/vroomski3.png"
-    ]
-  }
+    id: 'dampa', no: '04', featured: false,
+    name: 'Dampa sa Tabing Dagat',
+    tagline: 'Resort Booking and Management System',
+    category: 'Quality Assurance',
+    year: null,
+    role: 'QA Tester',
+    summary: 'A resort booking and management system, tested for both customer-facing and administrative workflows.',
+    contributions: [
+      'Test case execution.',
+      'Functional testing.',
+      'Defect identification and documentation.',
+      'Validation of user and administrative workflows.'
+    ],
+    stack: [],
+    images: []
+  },
+  { id: 'creative-dreams', no: '05', featured: false, name: 'Creative Dreams School Portal', tagline: null, category: 'Additional project', year: null, role: null, summary: null, contributions: [], stack: [], images: [] },
+  { id: 'teleclinicmed', no: '06', featured: false, name: 'TeleclinicMed', tagline: null, category: 'Additional project', year: null, role: null, summary: null, contributions: [], stack: [], images: [] },
+  { id: 'vromski', no: '07', featured: false, name: 'Vromski', tagline: null, category: 'Additional project', year: null, role: null, summary: null, contributions: [], stack: [], images: [] }
 ];
 
-// Newest first
-projects.sort((a, b) => b.year - a.year);
-
-const INITIAL_COUNT = 4;
-const visibleProjects = projects.slice(0, INITIAL_COUNT);
-const moreProjects = projects.slice(INITIAL_COUNT);
-
-// ---------- 2. JOURNEY DATA (3 categories) ----------
-// Edit these arrays with your real milestones/credentials.
-// Do NOT leave fake info live — replace every [placeholder] before publishing.
-const journeyData = {
-    certifications: [
-    {
-      title: "[Data Analytics Certification]",
-      organization: "[Issuing Platform/Org]",
-      year: "2025",
-      category: "CERTIFICATION",
-      image: "assets/dataanalytics.png",
-      description: "[Short description — what this data analytics cert covered.]"
-    },
-    {
-      title: "[SIKAP Talino Certificate]",
-      organization: "[Issuing Org / Event]",
-      year: "2025",
-      category: "ACHIEVEMENT",
-      image: "assets/sikaptalacert.png",
-      description: "[Short description of the SIKAP Talino recognition/award.]"
-    },
-    {
-      title: "Microsoft Office Specialist — Excel",
-      organization: "Microsoft",
-      year: "2025",
-      category: "CERTIFICATION",
-      image: "assets/microsoftspecialistexcel.png",
-      description: "[Short description — e.g. certified proficiency in Excel for data analysis and reporting.]"
-    },
-    {
-      title: "[Device Configuration Certificate]",
-      organization: "[Issuing Org]",
-      year: "2025",
-      category: "TRAINING",
-      image: "assets/deviceconfi.png",
-      description: "[Short description of the device configuration training.]"
-    }
-  ],
-
-  leadership: [
-    {
-      role: "[Leadership Role]",
-      organization: "[Organization / Project]",
-      year: "2026",
-      image: "https://via.placeholder.com/800x1000/DBD4CC/0F3B59?text=%5BLEADERSHIP%5D",
-      description: "[Short description of the role and what it involved.]",
-      contributions: [
-        "[Contribution 1]",
-        "[Contribution 2]",
-        "[Contribution 3]"
-      ]
-    },
-    {
-      role: "[Leadership Role]",
-      organization: "[Organization / Project]",
-      year: "2025",
-      image: "https://via.placeholder.com/800x1000/DBD4CC/0F3B59?text=%5BLEADERSHIP%5D",
-      description: "[Short description of the role and what it involved.]",
-      contributions: [
-        "[Contribution 1]",
-        "[Contribution 2]"
-      ]
-    }
-  ],
-
-  worksEducation: [
-    {
-      title: "FireSight",
-      type: "Capstone Project",
-      year: "2026",
-      role: "Project Lead / Business Analytics",
-      image: "https://via.placeholder.com/900x1100/DBD4CC/0F3B59?text=%5BFIRESIGHT%5D",
-      description: "A GIS-based fire incident reporting and risk analytics system built to support fire prevention decision-making.",
-      focus: ["GIS", "Data Analytics", "Risk Prediction", "Data Visualization"],
-      projectId: "firesight"
-    },
-    {
-      title: "BSIT — Business Analytics",
-      type: "Education",
-      year: "2022 – 2026",
-      role: "[Your University]",
-      image: "https://via.placeholder.com/900x1100/DBD4CC/0F3B59?text=%5BEDUCATION%5D",
-      description: "[Add relevant coursework, focus areas, or academic milestones.]",
-      focus: ["Business Analytics", "Information Systems"],
-      projectId: null
-    },
-    {
-      title: "[Project / Research Title]",
-      type: "Academic Project",
-      year: "2025",
-      role: "[Your role]",
-      image: "https://via.placeholder.com/900x1100/DBD4CC/0F3B59?text=%5BPROJECT%5D",
-      description: "[Short description of the project or research.]",
-      focus: ["[Focus 1]", "[Focus 2]"],
-      projectId: null
-    }
-  ]
-};
-
-// ---------- 3. RENDER PROJECT GRID ----------
-const projectGrid = document.getElementById("projectGrid");
-
-function renderProjectCard(project) {
-  const card = document.createElement("button");
-  card.className = "project-card reveal";
-  card.type = "button";
-  card.setAttribute("aria-haspopup", "dialog");
-  card.innerHTML = `
-    <span class="project-image">
-      <img src="${project.image}" alt="${project.title} screenshot">
-    </span>
-    <span class="project-info">
-      <span class="mono-label">${project.year}</span>
-      <h3>${project.title}</h3>
-      <span class="project-cat">${project.category}</span>
-      <span class="project-desc">${project.description}</span>
-      <span class="project-role mono-label">${project.role}</span>
-    </span>
-  `;
-  card.addEventListener("click", () => openModal(project.id));
-  return card;
-}
-
-visibleProjects.forEach((p) => projectGrid.appendChild(renderProjectCard(p)));
-
-// Hide "See more" button if there's nothing extra to show
-const seeMoreBtn = document.getElementById("seeMoreBtn");
-if (moreProjects.length === 0) {
-  seeMoreBtn.style.display = "none";
-}
-
-// ---------- 4. RENDER JOURNEY GRID (3 category cards) ----------
-const journeyGrid = document.getElementById("journeyGrid");
-
-const journeyCardMeta = [
-  {
-    key: "certifications",
-    index: "01",
-    title: "CERTIFICATIONS<br>+ ACHIEVEMENTS",
-    image: "https://via.placeholder.com/700x440/DBD4CC/0F3B59?text=%5BCERTIFICATIONS%5D"
-  },
-  {
-    key: "leadership",
-    index: "02",
-    title: "LEADERSHIP",
-    image: "https://via.placeholder.com/700x440/DBD4CC/0F3B59?text=%5BLEADERSHIP%5D"
-  },
-  {
-    key: "worksEducation",
-    index: "03",
-    title: "WORKS<br>+ EDUCATION",
-    image: "https://via.placeholder.com/700x440/DBD4CC/0F3B59?text=%5BWORKS%5D"
-  }
+// Main-page tech stack cards (2–4). Full list lives in SKILLS below.
+const MAIN_STACK = [
+  { icon: 'fa-solid fa-chart-column', title: 'Data & Analytics', items: ['Excel', 'Power BI', 'SQL'] },
+  { icon: 'fa-brands fa-react', title: 'Web & Mobile Development', items: ['HTML · CSS · JavaScript', 'PHP', 'React Native'] },
+  { icon: 'fa-brands fa-figma', title: 'UI/UX Design', items: ['Figma', 'Prototyping', 'User Flows'] },
+  { icon: 'fa-solid fa-map-location-dot', title: 'GIS & Quality Assurance', items: ['OpenStreetMap', 'Playwright', 'Apache JMeter'] }
 ];
 
-function renderJourneyCard(meta) {
-  const items = journeyData[meta.key];
-  const preview = items[0];
-  const previewLine = meta.key === "leadership"
-    ? preview.role
-    : (preview.title || "");
+const SKILLS = [
+  { title: 'Data & Analytics', items: ['Excel', 'Power BI', 'SQL', 'MySQL', 'Data Analysis', 'Data Visualization', 'Statistical Analysis'] },
+  { title: 'Systems & Development', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Java', 'Python', 'React Native', 'REST API Integration'] },
+  { title: 'GIS & Quality Assurance', items: ['Geographic Information Systems', 'OpenStreetMap', 'Playwright', 'Apache JMeter', 'Maestro'] },
+  { title: 'UI/UX & Systems Analysis', items: ['Figma', 'Interface Design', 'Prototyping', 'User Flows', 'Requirements Analysis', 'Use Case Diagrams', 'Data Flow Diagrams', 'ERD', 'System Documentation'] },
+  { title: 'Tools & Platforms', items: ['Visual Studio Code', 'GitHub', 'XAMPP', 'MySQL Workbench', 'phpMyAdmin', 'NetBeans'] }
+];
 
-  const card = document.createElement("button");
-  card.className = "journey-card reveal";
-  card.type = "button";
-  card.setAttribute("aria-haspopup", "dialog");
-  card.innerHTML = `
-    <span class="journey-card-index mono-label">${meta.index}</span>
-    <h3 class="journey-card-title">${meta.title}</h3>
-    <span class="journey-card-image">
-      <img src="${meta.image}" alt="${meta.key} preview">
-    </span>
-    <span class="journey-card-preview">
-      <span class="mono-label">${preview.year}</span>
-      <span>${previewLine}</span>
-    </span>
-    <span class="text-btn">EXPLORE →</span>
-  `;
-  card.addEventListener("click", () => openJourneyModal(meta.key));
-  return card;
-}
+const TIMELINE = [
+  { when: 'A.Y. 2025–2026', title: 'CICS Student Council', sub: 'Secretary' },
+  { when: '2025–2026', title: 'FireSight', sub: 'System Analyst & UI/UX Designer', link: 'firesight' },
+  { when: '2026', title: 'ServeNience', sub: 'Business Analysis & Project Development', link: 'servenience' }
+];
 
-journeyCardMeta.forEach((meta) => journeyGrid.appendChild(renderJourneyCard(meta)));
+const ACHIEVEMENTS = [
+  { id: 'sikap-tala', title: '2nd Place', sub: 'SIKAP TALA Academic/Research Competition' },
+  { id: 'best-pitch', title: 'Best Pitch', sub: 'Techno Fair' },
+  { title: "Dean's Lister", sub: 'First and Second Semesters, A.Y. 2023–2024' },
+  { title: "Dean's Lister", sub: 'Second Semester, A.Y. 2025–2026' }
+];
 
-// ---------- 5. PROJECT DETAIL MODAL ----------
-const projectModal = document.getElementById("projectModal");
-const modalClose = document.getElementById("modalClose");
-const modalImg = document.getElementById("modalImg");
-const modalMediaNav = document.getElementById("modalMediaNav");
-const modalImgIndexEl = document.getElementById("modalImgIndex");
-const modalImgPrev = document.getElementById("modalImgPrev");
-const modalImgNext = document.getElementById("modalImgNext");
+// The first certificate is shown first and most prominently.
+// Image files for projects / certificates live in /assets (see IMAGE MAPS below).
+const ASSET_DIR = 'assets/';
+const CERTS = [
+  { id: 'philnits', title: 'PhilNITS IT Passport Examination', badge: 'Passer', issuer: null, date: null, featured: true },
+  { id: 'data-analytics', title: 'Data Analytics', issuer: 'Certiport', date: 'May 2026' },
+  { id: 'device-config', title: 'Device Configuration and Management', issuer: 'ITS Specialist, Certiport', date: 'December 2025' },
+  { id: 'ccna-srwe', title: 'CCNA: Switching, Routing, and Wireless Essentials', issuer: null, date: 'April 2026' },
+  { id: 'mos-excel', title: 'Microsoft Office Specialist — Office Excel 2016', issuer: null, date: 'December 2023' },
+  { id: 'ai-fundamentals', title: 'AI Fundamentals with IBM SkillsBuild', issuer: 'Cisco Networking Academy', date: 'November 2025' },
+  { id: 'apply-ai', title: 'Apply AI: Analyze Customer Reviews', issuer: null, date: 'October 2025' },
+  { id: 'hardware-basics', title: 'Computer Hardware Basics', issuer: null, date: 'June 2025' },
+  { id: 'da-essentials', title: 'Data Analytics Essentials', issuer: null, date: 'May 2025' },
+  { id: 'intro-data-science', title: 'Introduction to Data Science', issuer: null, date: 'November 2025' },
+  { id: 'intro-modern-ai', title: 'Introduction to Modern AI', issuer: null, date: 'November 2025' },
+  { id: 'packet-tracer', title: 'Introduction to Packet Tracer', issuer: null, date: 'August 2024' },
+  { id: 'digital-awareness', title: 'Digital Awareness', issuer: null, date: 'June 2025' },
+  { id: 'english-it', title: 'English for IT 1 and English for IT 2', issuer: null, date: 'November 2025' }
+];
 
-let modalImages = [];
-let modalImageIndex = 0;
-
-function renderModalImage() {
-  const total = modalImages.length;
-  modalImg.src = modalImages[modalImageIndex];
-  modalImgIndexEl.textContent = `${String(modalImageIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-  // Hide prev/next/counter entirely when there's only one image
-  modalMediaNav.classList.toggle("is-single", total <= 1);
-}
-
-function modalImagePrev() {
-  modalImageIndex = (modalImageIndex - 1 + modalImages.length) % modalImages.length;
-  renderModalImage();
-}
-function modalImageNext() {
-  modalImageIndex = (modalImageIndex + 1) % modalImages.length;
-  renderModalImage();
-}
-
-modalImgPrev.addEventListener("click", modalImagePrev);
-modalImgNext.addEventListener("click", modalImageNext);
-
-function openModal(projectId) {
-  const project = projects.find((p) => p.id === projectId);
-  if (!project) return;
-
-  // Use the project's full gallery if it has one, otherwise fall back to the single cover image
-  modalImages = project.images && project.images.length ? project.images : [project.image];
-  modalImageIndex = 0;
-  modalImg.alt = `${project.title} screenshot`;
-  renderModalImage();
-
-  document.getElementById("modalMeta").textContent = `${project.year} / ${project.role}`;
-  document.getElementById("modalTitle").textContent = project.title;
-  document.getElementById("modalCat").textContent = project.category;
-  document.getElementById("modalOverview").textContent = project.description;
-  document.getElementById("modalRole").textContent = project.role;
-  document.getElementById("modalProblem").textContent = project.problem;
-  document.getElementById("modalApproach").textContent = project.approach;
-  document.getElementById("modalTools").textContent = project.tools;
-  document.getElementById("modalOutput").textContent = project.output;
-  document.getElementById("modalLearning").textContent = project.learning;
-
-  projectModal.classList.add("is-open");
-  projectModal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeModal() {
-  projectModal.classList.remove("is-open");
-  projectModal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-modalClose.addEventListener("click", closeModal);
-projectModal.addEventListener("click", (e) => {
-  if (e.target === projectModal) closeModal();
-});
-
-// Touch swipe support for the project modal image area
-let modalTouchStartX = 0;
-document.querySelector(".modal-media").addEventListener("touchstart", (e) => {
-  modalTouchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
-document.querySelector(".modal-media").addEventListener("touchend", (e) => {
-  const diff = e.changedTouches[0].screenX - modalTouchStartX;
-  if (Math.abs(diff) > 40) {
-    if (diff > 0) modalImagePrev();
-    else modalImageNext();
-  }
-}, { passive: true });
-
-// ---------- 6. PROJECT CAROUSEL (for "See more work") ----------
-const carouselOverlay = document.getElementById("carouselOverlay");
-const carouselClose = document.getElementById("carouselClose");
-const carouselPrev = document.getElementById("carouselPrev");
-const carouselNext = document.getElementById("carouselNext");
-const carouselDetailsBtn = document.getElementById("carouselDetailsBtn");
-
-let carouselIndex = 0;
-
-function renderCarouselSlide() {
-  if (moreProjects.length === 0) return;
-  const project = moreProjects[carouselIndex];
-
-  document.getElementById("carouselImg").src = project.image;
-  document.getElementById("carouselImg").alt = `${project.title} screenshot`;
-  document.getElementById("carouselYear").textContent = project.year;
-  document.getElementById("carouselTitle").textContent = project.title;
-  document.getElementById("carouselCat").textContent = project.category;
-  document.getElementById("carouselDesc").textContent = project.description;
-  document.getElementById("carouselIndex").textContent =
-    `${String(carouselIndex + 1).padStart(2, "0")} / ${String(moreProjects.length).padStart(2, "0")}`;
-}
-
-function openCarousel() {
-  if (moreProjects.length === 0) return;
-  carouselIndex = 0;
-  renderCarouselSlide();
-  carouselOverlay.classList.add("is-open");
-  carouselOverlay.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeCarousel() {
-  carouselOverlay.classList.remove("is-open");
-  carouselOverlay.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-seeMoreBtn.addEventListener("click", openCarousel);
-carouselClose.addEventListener("click", closeCarousel);
-carouselOverlay.addEventListener("click", (e) => {
-  if (e.target === carouselOverlay) closeCarousel();
-});
-
-carouselPrev.addEventListener("click", () => {
-  carouselIndex = (carouselIndex - 1 + moreProjects.length) % moreProjects.length;
-  renderCarouselSlide();
-});
-carouselNext.addEventListener("click", () => {
-  carouselIndex = (carouselIndex + 1) % moreProjects.length;
-  renderCarouselSlide();
-});
-carouselDetailsBtn.addEventListener("click", () => {
-  const project = moreProjects[carouselIndex];
-  closeCarousel();
-  openModal(project.id);
-});
-
-// ---------- 7. JOURNEY MODAL — landscape spread + per-category carousel ----------
-const journeyModal = document.getElementById("journeyModal");
-const journeyModalClose = document.getElementById("journeyModalClose");
-const journeyViewProject = document.getElementById("journeyViewProject");
-
-const journeyCategoryLabels = {
-  certifications: "01 / CERTIFICATIONS + ACHIEVEMENTS",
-  leadership: "02 / LEADERSHIP",
-  worksEducation: "03 / WORKS + EDUCATION"
+/* ------------------------- IMAGE MAPS -------------------------
+   File names inside /assets (case-sensitive on Vercel!).
+   Add or reorder files here; first file is the thumbnail. */
+const PROJECT_IMAGES = {
+  firesight: ['firesightweb1.png', 'firesightweb2.png', 'firesightcamera.png'],
+  spartheon: ['spartheon.png'],
+  servenience: ['serveniencemain.png', 'servenience2.png'],
+  teleclinicmed: ['teleclinic1.png', 'teleclinic2.png', 'teleclinic3.png'],
+  vromski: ['vroomski1.png', 'vroomski2.png', 'vroomski3.png']
 };
+const CERT_FILES = {
+  'philnits': ['itPassportPasser.png'],
+  'data-analytics': ['dataanalytics.png'],
+  'device-config': ['deviceconfi.png'],
+  'ccna-srwe': ['ccnaroutingswitching.png'],
+  'mos-excel': ['microsoftspecialistexcel.png'],
+  'ai-fundamentals': ['aifundamentals.png'],
+  'apply-ai': ['applyAI.png'],
+  'da-essentials': ['datanalyticsessentials.png'],
+  'intro-data-science': ['introtodatascience.png'],
+  'intro-modern-ai': ['introtomodernAI.png'],
+  'english-it': ['engforIT1.png', 'ENGFORit2.png'],
+  'sikap-tala': ['sikaptalacert.png'],
+  'best-pitch': ['bestPitchTechnoFair.png']
+};
+PROJECTS.forEach((p) => { p.images = (PROJECT_IMAGES[p.id] || []).map((f) => ASSET_DIR + f); });
+[...CERTS, ...ACHIEVEMENTS].forEach((c) => { c.files = (CERT_FILES[c.id] || []).map((f) => ASSET_DIR + f); });
 
-let journeyActiveCategory = null;
-let journeyActiveIndex = 0;
+/* ------------------------- HELPERS ------------------------- */
 
-function renderJourneySlide() {
-  const items = journeyData[journeyActiveCategory];
-  const item = items[journeyActiveIndex];
-  const total = items.length;
-  const indexText = `${String(journeyActiveIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
 
-  document.getElementById("journeyModalCategory").textContent = journeyCategoryLabels[journeyActiveCategory];
-  document.getElementById("journeyModalImg").src = item.image;
-  document.getElementById("journeyModalImg").alt = item.title || item.role || "";
-  document.getElementById("journeyIndexMobile").textContent = indexText;
-  document.getElementById("journeyIndexDesktop").textContent = indexText;
-  document.getElementById("journeyModalYear").textContent = item.year;
-  document.getElementById("journeyModalDesc").textContent = item.description;
+/* ------------------------ COMPONENTS ------------------------ */
 
-  const orgField = document.getElementById("journeyFieldOrg");
-  const orgLabel = document.getElementById("journeyFieldOrgLabel");
-  const orgValue = document.getElementById("journeyModalOrg");
-  const listField = document.getElementById("journeyFieldList");
-  const listLabel = document.getElementById("journeyFieldListLabel");
-  const listEl = document.getElementById("journeyModalList");
+// Project thumbnail: real screenshot if provided, otherwise an honest placeholder.
+function thumb(p) {
+  if (p.images && p.images.length) {
+    return `<span class="thumb"><img src="${esc(p.images[0])}" alt="${esc(p.name)} screenshot" loading="lazy"></span>`;
+  }
+  return `<span class="thumb thumb--ph" aria-hidden="true">
+    <span class="thumb-no">${esc(p.no)}</span>
+    <span class="thumb-bars"><i></i><i></i><i class="s"></i></span>
+    <span class="thumb-label">Screenshot coming soon</span>
+  </span>`;
+}
 
-  if (journeyActiveCategory === "certifications") {
-    document.getElementById("journeyModalTitle").textContent = item.title;
-    document.getElementById("journeyModalSubtitle").textContent = item.category;
-    orgField.style.display = "block";
-    orgLabel.textContent = "ISSUED BY";
-    orgValue.textContent = item.organization;
-    listField.style.display = "none";
-    journeyViewProject.style.display = "none";
+function projectCard(p) {
+  const meta = [p.year, p.category].filter(Boolean).join(' · ');
+  return `
+  <button class="pcard" type="button" data-project="${p.id}" aria-label="Open ${esc(p.name)} details">
+    ${thumb(p)}
+    <span class="pcard-body">
+      <span class="mono pcard-meta">${esc(meta)}</span>
+      <span class="pcard-title">${esc(p.name)}</span>
+      <span class="pcard-desc">${esc(p.tagline || 'Details coming soon.')}</span>
+      <span class="pcard-cta mono">View project →</span>
+    </span>
+  </button>`;
+}
 
-  } else if (journeyActiveCategory === "leadership") {
-    document.getElementById("journeyModalTitle").textContent = item.role;
-    document.getElementById("journeyModalSubtitle").textContent = item.organization;
-    orgField.style.display = "none";
-    listField.style.display = "block";
-    listLabel.textContent = "KEY CONTRIBUTIONS";
-    listEl.innerHTML = item.contributions.map((c) => `<li>${c}</li>`).join("");
-    journeyViewProject.style.display = "none";
+function stackCard(s) {
+  return `
+  <article class="scard reveal">
+    <span class="scard-icon"><i class="${s.icon}" aria-hidden="true"></i></span>
+    <h3>${esc(s.title)}</h3>
+    <ul>${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+  </article>`;
+}
 
-  } else if (journeyActiveCategory === "worksEducation") {
-    document.getElementById("journeyModalTitle").textContent = item.title;
-    document.getElementById("journeyModalSubtitle").textContent = item.type;
-    orgField.style.display = "block";
-    orgLabel.textContent = "ROLE";
-    orgValue.textContent = item.role;
-    listField.style.display = "block";
-    listLabel.textContent = "FOCUS";
-    listEl.innerHTML = item.focus.map((f) => `<li>${f}</li>`).join("");
+function skillGroup(g) {
+  return `
+  <section class="sgroup">
+    <h4 class="mono">${esc(g.title)}</h4>
+    <ul class="chips">${g.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+  </section>`;
+}
 
-    if (item.projectId) {
-      journeyViewProject.style.display = "inline-block";
-      journeyViewProject.onclick = (e) => {
-        e.preventDefault();
-        closeJourneyModal();
-        openModal(item.projectId);
-      };
-    } else {
-      journeyViewProject.style.display = "none";
+function timelineItem(t) {
+  return `
+  <li class="tl-item reveal">
+    <span class="tl-dot"></span>
+    <p class="mono tl-when">${esc(t.when)}</p>
+    <h3>${esc(t.title)}</h3>
+    <p>${esc(t.sub)}</p>
+    ${t.link ? `<button class="text-link" type="button" data-project="${t.link}">Read the case study →</button>` : ''}
+  </li>`;
+}
+
+function certCard(c, i) {
+  const meta = [c.issuer, c.date].filter(Boolean).join(' · ');
+  return `
+  <li class="cert-slide${c.featured ? ' cert-slide--lead' : ''}">
+    <button class="cert" type="button" data-cert="${c.id}" aria-label="View certificate: ${esc(c.title)}">
+      <span class="cert-thumb${c.files.length ? '' : ' no-img'}">${c.files.length ? `<img src="${esc(c.files[0])}" alt="" loading="lazy"
+        onerror="this.parentNode.classList.add('no-img');this.remove()">` : ''}</span>
+      <span class="cert-info">
+        <span class="mono cert-no">${c.featured ? 'Featured' : pad(i + 1)}${c.badge ? `<b class="badge">${esc(c.badge)}</b>` : ''}</span>
+        <span class="cert-title">${esc(c.title)}</span>
+        ${meta ? `<span class="mono cert-meta">${esc(meta)}</span>` : ''}
+      </span>
+    </button>
+  </li>`;
+}
+
+/* --------------------------- RENDER --------------------------- */
+
+function renderAll() {
+  $('#projectGrid').innerHTML = PROJECTS.filter((p) => p.featured).map(projectCard).join('');
+  $('#allProjects').innerHTML = PROJECTS.map(projectCard).join('');
+  $('#stackGrid').innerHTML = MAIN_STACK.map(stackCard).join('');
+  $('#allSkills').innerHTML = SKILLS.map(skillGroup).join('');
+  $('#timeline').innerHTML = TIMELINE.map(timelineItem).join('');
+  $('#achievements').innerHTML = ACHIEVEMENTS.map((a) => a.files.length
+    ? `<li><button class="award award--btn" type="button" data-cert="${a.id}" aria-label="View: ${esc(a.title)} — ${esc(a.sub)}"><b>${esc(a.title)}</b><span>${esc(a.sub)}</span><em class="mono">View certificate →</em></button></li>`
+    : `<li class="award"><b>${esc(a.title)}</b><span>${esc(a.sub)}</span></li>`).join('');
+  $('#certTrack').innerHTML = CERTS.map(certCard).join('');
+  $('#year').textContent = new Date().getFullYear();
+}
+
+/* ---------------------------- MODALS ---------------------------- */
+
+let lastFocus = null;
+function openModal(el) {
+  lastFocus = document.activeElement;
+  el.classList.add('is-open');
+  el.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('no-scroll');
+  const c = $('.modal-close', el);
+  if (c) c.focus();
+}
+function closeModal(el) {
+  el.classList.remove('is-open');
+  el.setAttribute('aria-hidden', 'true');
+  if (!$('.modal.is-open')) document.body.classList.remove('no-scroll');
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+}
+
+const pm = { images: [], i: 0, project: null };
+function showPmImage() {
+  const stage = $('#pmMock'), nav = $('#pmNav');
+  if (!pm.images.length) {
+    stage.innerHTML = thumb(pm.project);
+    nav.hidden = true;
+    return;
+  }
+  stage.innerHTML = `<img class="pm-img" src="${esc(pm.images[pm.i])}" alt="${esc(pm.project.name)} screenshot ${pm.i + 1}"
+    onerror="this.outerHTML='<p class=&quot;cm-missing&quot;>Image not found: ${esc(pm.images[pm.i])}</p>'">`;
+  nav.hidden = pm.images.length < 2;
+  $('#pmCount').textContent = `${pad(pm.i + 1)} / ${pad(pm.images.length)}`;
+}
+function stepPm(d) {
+  if (pm.images.length < 2) return;
+  pm.i = (pm.i + d + pm.images.length) % pm.images.length;
+  showPmImage();
+}
+
+function openProject(id) {
+  const p = PROJECTS.find((x) => x.id === id);
+  if (!p) return;
+  const m = $('#projectModal');
+  const set = (sel, v) => { $(sel, m).textContent = v || ''; };
+  set('#pmMeta', ['Project ' + p.no, p.year, p.category].filter(Boolean).join(' · '));
+  set('#pmTitle', p.name);
+  set('#pmTag', p.tagline);
+  $('#pmTag', m).hidden = !p.tagline;
+  set('#pmSummary', p.summary || 'More details about this project are coming soon.');
+  $('#pmRoleWrap', m).hidden = !p.role;
+  set('#pmRole', p.role);
+  $('#pmContribWrap', m).hidden = !p.contributions.length;
+  set('#pmContribLabel', p.role ? 'My contributions' : 'Highlights');
+  $('#pmContrib', m).innerHTML = p.contributions.map((c) => `<li>${esc(c)}</li>`).join('');
+  $('#pmStackWrap', m).hidden = !p.stack.length;
+  $('#pmStack', m).innerHTML = p.stack.map((t) => `<li>${esc(t)}</li>`).join('');
+  pm.images = p.images || [];
+  pm.i = 0;
+  pm.project = p;
+  showPmImage();
+  openModal(m);
+}
+
+function openCert(id) {
+  const c = [...CERTS, ...ACHIEVEMENTS].find((x) => x.id === id);
+  if (!c) return;
+  const m = $('#certModal');
+  $('#cmTitle', m).textContent = c.sub ? `${c.title} — ${c.sub}` : c.title + (c.badge ? ' – ' + c.badge : '');
+  $('#cmMeta', m).textContent = [c.issuer, c.date].filter(Boolean).join(' · ');
+  $('#cmImage', m).innerHTML = c.files.length
+    ? c.files.map((f) => `<img src="${esc(f)}" alt="Certificate: ${esc(c.title)}"
+        onerror="this.outerHTML='<p class=&quot;cm-missing&quot;>Image not found: ${esc(f)}</p>'">`).join('')
+    : '<p class="cm-missing">Certificate scan coming soon.</p>';
+  openModal(m);
+}
+
+function bindModals() {
+  document.addEventListener('click', (e) => {
+    const proj = e.target.closest('[data-project]');
+    if (proj) {
+      const open = $('.modal.is-open');
+      if (open) closeModal(open);
+      return openProject(proj.dataset.project);
     }
-  }
-}
-
-function openJourneyModal(category) {
-  journeyActiveCategory = category;
-  journeyActiveIndex = 0;
-  renderJourneySlide();
-  journeyModal.classList.add("is-open");
-  journeyModal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeJourneyModal() {
-  journeyModal.classList.remove("is-open");
-  journeyModal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-function journeyPrev() {
-  const total = journeyData[journeyActiveCategory].length;
-  journeyActiveIndex = (journeyActiveIndex - 1 + total) % total;
-  renderJourneySlide();
-}
-function journeyNext() {
-  const total = journeyData[journeyActiveCategory].length;
-  journeyActiveIndex = (journeyActiveIndex + 1) % total;
-  renderJourneySlide();
-}
-
-journeyModalClose.addEventListener("click", closeJourneyModal);
-journeyModal.addEventListener("click", (e) => {
-  if (e.target === journeyModal) closeJourneyModal();
-});
-
-document.getElementById("journeyPrevMobile").addEventListener("click", journeyPrev);
-document.getElementById("journeyNextMobile").addEventListener("click", journeyNext);
-document.getElementById("journeyPrevDesktop").addEventListener("click", journeyPrev);
-document.getElementById("journeyNextDesktop").addEventListener("click", journeyNext);
-
-// Touch swipe support for the journey modal image area
-const journeyMedia = document.querySelector(".journey-modal-media");
-let journeyTouchStartX = 0;
-
-journeyMedia.addEventListener("touchstart", (e) => {
-  journeyTouchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
-
-journeyMedia.addEventListener("touchend", (e) => {
-  const touchEndX = e.changedTouches[0].screenX;
-  const diff = touchEndX - journeyTouchStartX;
-  if (Math.abs(diff) > 40) {
-    if (diff > 0) journeyPrev();
-    else journeyNext();
-  }
-}, { passive: true });
-
-// ---------- 8. GLOBAL ESCAPE / ARROW KEYS FOR OVERLAYS ----------
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeModal();
-    closeCarousel();
-    closeJourneyModal();
-  }
-  if (journeyModal.classList.contains("is-open")) {
-    if (e.key === "ArrowLeft") journeyPrev();
-    if (e.key === "ArrowRight") journeyNext();
-  }
-  if (carouselOverlay.classList.contains("is-open")) {
-    if (e.key === "ArrowLeft") carouselPrev.click();
-    if (e.key === "ArrowRight") carouselNext.click();
-  }
-  if (projectModal.classList.contains("is-open")) {
-    if (e.key === "ArrowLeft") modalImagePrev();
-    if (e.key === "ArrowRight") modalImageNext();
-  }
-});
-
-// ---------- 9. MOBILE NAV TOGGLE ----------
-const navToggle = document.getElementById("navToggle");
-const mobileNav = document.getElementById("mobileNav");
-
-navToggle.addEventListener("click", () => {
-  const isOpen = mobileNav.classList.toggle("is-open");
-  navToggle.setAttribute("aria-expanded", String(isOpen));
-});
-mobileNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileNav.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
+    const cert = e.target.closest('[data-cert]');
+    if (cert) return openCert(cert.dataset.cert);
+    const opener = e.target.closest('[data-open]');
+    if (opener) return openModal($('#' + opener.dataset.open));
+    if (e.target.closest('#pmPrev')) return stepPm(-1);
+    if (e.target.closest('#pmNext')) return stepPm(1);
+    const m = e.target.closest('.modal');
+    if (m && (e.target === m || e.target.closest('.modal-close'))) closeModal(m);
   });
-});
-
-// ---------- 10. FOOTER YEAR ----------
-const yearEl = document.getElementById("year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-// ---------- 11. SCROLL-REVEAL ----------
-const revealEls = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && revealEls.length) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-  revealEls.forEach((el) => observer.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add("is-visible"));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const open = $('.modal.is-open');
+      if (open) closeModal(open);
+      closeMenu();
+    }
+    if (e.key === 'Tab') {
+      const open = $('.modal.is-open');
+      if (!open) return;
+      const f = $$('button, a[href]', open).filter((x) => !x.hidden && x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 }
+
+/* ------------------------- CAROUSEL ------------------------- */
+
+function bindCarousel() {
+  const track = $('#certTrack');
+  const prev = $('#certPrev'), next = $('#certNext'), count = $('#certCount');
+  const slides = $$('.cert-slide', track);
+  const step = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth);
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max;
+    const idx = Math.min(slides.length, Math.round(track.scrollLeft / Math.max(step(), 1)) + 1);
+    count.textContent = `${pad(idx)} / ${pad(slides.length)}`;
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+  });
+  window.addEventListener('resize', update);
+  update();
+}
+
+/* ------------------- NAV + REVEAL OBSERVERS ------------------- */
+
+const menuBtn = () => $('#menuBtn');
+function closeMenu() {
+  const b = menuBtn();
+  if (!b) return;
+  b.setAttribute('aria-expanded', 'false');
+  $('.nav-links').classList.remove('is-open');
+}
+
+function bindNav() {
+  const links = $$('.nav-links a');
+  const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const setActive = (id) => links.forEach((a) => {
+    const on = a === map.get(id);
+    a.classList.toggle('is-active', on);
+    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+  const targets = [...map.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((en) => en.isIntersecting && setActive(en.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+  menuBtn().addEventListener('click', () => {
+    const open = menuBtn().getAttribute('aria-expanded') === 'true';
+    menuBtn().setAttribute('aria-expanded', String(!open));
+    $('.nav-links').classList.toggle('is-open', !open);
+  });
+  links.forEach((a) => a.addEventListener('click', closeMenu));
+}
+
+function bindReveal() {
+  const els = $$('.reveal');
+  if (!('IntersectionObserver' in window)) return els.forEach((e) => e.classList.add('is-visible'));
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+  }), { threshold: 0.1 });
+  els.forEach((e) => io.observe(e));
+}
+
+/* ----------------------------- INIT ----------------------------- */
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+  bindModals();
+  bindNav();
+  bindCarousel();
+  bindReveal();
+});

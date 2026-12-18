@@ -8,437 +8,205 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <a href="#main" class="skip-link">Skip to content</a>
 
 <!-- ============ NAV ============ -->
-<header class="site-header" id="siteHeader">
+<header class="site-header">
   <div class="header-inner">
-    <a href="#hero" class="brand-block">
-      <span class="brand-name">KIMBERLY G. URGE</span>
-      <span class="brand-tag mono-label">DATA / DESIGN / DIRECTION</span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Primary">
-      <a href="#about">ABOUT</a>
-      <a href="#work">WORK</a>
-      <a href="#skills">SKILLS</a>
-      <a href="#journey">JOURNEY</a>
-      <a href="#contact">CONTACT</a>
+    <a href="#home" class="brand">Kimberly G. Urge<span class="dot">.</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu"><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
     </nav>
-
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#about">About</a>
-    <a href="#work">Work</a>
-    <a href="#skills">Skills</a>
-    <a href="#journey">Journey</a>
-    <a href="#contact">Contact</a>
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="page">
 
   <!-- ============ HERO ============ -->
-  <section class="hero" id="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy reveal">
-        <h1 class="hero-title">
-          DATA<br>
-          DESIGN<br>
-          &amp; DIRECTION
-        </h1>
-        <p class="hero-statement">
-          Building insights, experiences, and solutions through data, design, and direction.
-        </p>
-        <div class="hero-meta">
-          <span class="mono-label">BSIT / BUSINESS ANALYTICS</span>
-          <span class="dot-sep">•</span>
-          <span class="mono-label">2026</span>
-        </div>
-        <div class="hairline hero-hr"></div>
-        <div class="hero-cta">
-          <a href="#work" class="btn-primary">View Work</a>
-          <a href="#contact" class="nav-link hero-secondary-link">Get in Touch</a>
-        </div>
-      </div>
-
-      <div class="hero-photo reveal">
-        <div class="photo-frame">
-          <img src="assets/Profile%20Picture.png" alt="Portrait of Kimberly G. Urge">
-        </div>
-        <p class="caption">KIMBERLY / 4TH YEAR / 2026</p>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <p class="mono hero-kicker reveal">Hello there! <span>My name is</span></p>
+      <h1 class="hero-name reveal">Kimberly G. Urge<span class="dot">.</span></h1>
+      <p class="mono hero-role reveal">BSIT / Business Analytics &nbsp;·&nbsp; 2026</p>
+      <p class="hero-desc reveal">Building insights, experiences, and solutions through data, design, and direction.</p>
+      <p class="hero-sub reveal">Fourth-year BSIT student majoring in Business Analytics at Batangas State University – The National Engineering University.</p>
+      <p class="avail reveal"><span class="avail-dot" aria-hidden="true"></span>Open to internship opportunities</p>
+      <div class="hero-cta reveal">
+        <a class="btn" href="#projects">View My Work</a>
+        <a class="btn btn--ghost" href="#contact">Get in Touch</a>
       </div>
     </div>
+
+    <figure class="portrait reveal">
+      <img src="assets/Profile%20Picture.png" alt="Portrait of Kimberly G. Urge" width="1024" height="1536" fetchpriority="high"
+           onerror="this.parentNode.classList.add('no-img')">
+      <figcaption class="mono">Kimberly / 4th year / 2026</figcaption>
+    </figure>
   </section>
 
   <!-- ============ ABOUT ============ -->
-  <section class="section" id="about">
-    <div class="wrap">
-      <p class="section-label reveal">01 / A LITTLE ABOUT ME</p>
-      <h2 class="section-title reveal">DATA ↔ DESIGN ↔ PEOPLE</h2>
-
-      <div class="about-grid">
-        <p class="statement reveal">
-          I'm a fourth-year BSIT student specializing in Business Analytics —
-          someone who's just as comfortable in a spreadsheet as in a design file,
-          and just as comfortable presenting to a room as coordinating a team.
-        </p>
-
-        <div class="about-body reveal">
-          <p>
-            I enjoy working in the space between data, design, and people — pulling
-            insight out of information, shaping it into something usable, and helping
-            a team actually get it done. I'm not the deepest developer in the room,
-            but I can understand a problem, work with the data behind it, design the
-            experience around it, and help lead a team toward a solution.
-          </p>
-          <p>My interests span:</p>
-          <ul class="interest-list">
-            <li>Data Analytics</li>
-            <li>Business Intelligence</li>
-            <li>Data Visualization</li>
-            <li>UI/UX</li>
-            <li>Information Systems</li>
-            <li>GIS</li>
-            <li>Research</li>
-            <li>Presentations</li>
-            <li>Documentation</li>
-            <li>Team Leadership</li>
-            <li>Project Coordination</li>
-          </ul>
-        </div>
+  <section class="panel panel--light" id="about">
+    <div class="panel-head">
+      <p class="mono label">01 / A little about me</p>
+      <h2 class="title reveal">About me<span class="dot">.</span></h2>
+    </div>
+    <div class="about-grid">
+      <p class="pull reveal">Data ↔ design ↔ people.</p>
+      <div class="about-text reveal">
+        <p>I'm a fourth-year BSIT student specializing in Business Analytics. I enjoy working at the intersection of data, design, and technology — understanding problems, organizing information, and turning ideas into practical digital solutions.</p>
+        <p>Through academic projects and collaborative experiences, I've developed an interest in systems analysis, data analytics, UI/UX design, software quality assurance, and project development.</p>
+        <ul class="tag-row" aria-label="Professional interests">
+          <li>Data Analytics</li><li>Business Intelligence</li><li>UI/UX Design</li><li>Systems Analysis</li>
+          <li>Software Quality Assurance</li><li>Information Systems</li><li>GIS</li><li>Project Coordination</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ APPROACH — HORIZONTAL ROAD ============ -->
-  <section class="section section--tint" id="approach">
-    <div class="wrap">
-      <p class="section-label reveal">MY APPROACH</p>
-      <h2 class="section-title section-title--sm reveal">HOW A PROJECT MOVES FORWARD</h2>
-
-      <ol class="road reveal" aria-label="My approach, from data to direction">
-        <li class="road-node">
-          <span class="road-dot"></span>
-          <span class="road-label mono-label">DATA</span>
-          <p class="road-detail">Gathering the numbers, records, and signals worth understanding.</p>
-        </li>
-        <li class="road-node">
-          <span class="road-dot"></span>
-          <span class="road-label mono-label">ANALYZE</span>
-          <p class="road-detail">Finding the patterns, gaps, and opportunities inside the data.</p>
-        </li>
-        <li class="road-node">
-          <span class="road-dot"></span>
-          <span class="road-label mono-label">DESIGN</span>
-          <p class="road-detail">Shaping insights into something clear and usable.</p>
-        </li>
-        <li class="road-node">
-          <span class="road-dot"></span>
-          <span class="road-label mono-label">COMMUNICATE</span>
-          <p class="road-detail">Presenting and documenting the work so it's easy to follow.</p>
-        </li>
-        <li class="road-node">
-          <span class="road-dot"></span>
-          <span class="road-label mono-label">DIRECTION</span>
-          <p class="road-detail">Guiding the team and the output toward real results.</p>
-        </li>
-      </ol>
+  <!-- ============ PROJECTS ============ -->
+  <section class="panel panel--wine" id="projects">
+    <div class="panel-head panel-head--row">
+      <div>
+        <p class="mono label">02 / Selected work</p>
+        <h2 class="title reveal">Featured projects<span class="dot">.</span></h2>
+      </div>
+      <button class="btn btn--light" type="button" data-open="allProjectsModal">View all projects</button>
     </div>
+    <div id="projectGrid" class="project-grid"></div>
   </section>
 
-  <!-- ============ SELECTED WORK ============ -->
-  <section class="section" id="work">
-    <div class="wrap">
-      <p class="section-label reveal">02 / SELECTED WORK</p>
-      <h2 class="section-title reveal">RECENT PROJECTS</h2>
-
-      <div class="project-grid" id="projectGrid">
-        <!-- populated by script.js -->
+  <!-- ============ SKILLS ============ -->
+  <section class="panel panel--light" id="skills">
+    <div class="panel-head panel-head--row">
+      <div>
+        <p class="mono label">03 / Playground</p>
+        <h2 class="title reveal">Tech stack<span class="dot">.</span></h2>
       </div>
+      <button class="btn" type="button" data-open="skillsModal">View all skills</button>
+    </div>
+    <div id="stackGrid" class="stack-grid"></div>
+  </section>
 
-      <div class="see-more-wrap reveal">
-        <button class="text-btn" id="seeMoreBtn" type="button">SEE MORE WORK →</button>
+  <!-- ============ JOURNEY ============ -->
+  <section class="panel panel--wine" id="journey">
+    <div class="panel-head">
+      <p class="mono label">04 / Experience &amp; achievements</p>
+      <h2 class="title reveal">My journey<span class="dot">.</span></h2>
+    </div>
+    <div class="journey-grid">
+      <ol id="timeline" class="timeline"></ol>
+      <div class="achv">
+        <p class="mono label">Academic achievements</p>
+        <ul id="achievements" class="award-list"></ul>
       </div>
     </div>
   </section>
 
- <!-- ============ SKILLS ============ -->
-<section class="section section--tint" id="skills">
-  <div class="wrap">
-    <p class="section-label reveal">03 / CAPABILITIES</p>
-    <h2 class="section-title reveal">WHAT I BRING TO A PROJECT</h2>
-
-    <div class="skills-grid">
-
-      <div class="skill-col reveal">
-        <h4>DATA & ANALYTICS</h4><hr>
-        <ul>
-          <li><i class="fa-solid fa-chart-line"></i>Data Analysis</li>
-          <li><i class="fa-solid fa-broom"></i>Data Preparation</li>
-          <li><i class="fa-solid fa-chart-pie"></i>Data Visualization</li>
-          <li><i class="fa-solid fa-magnifying-glass-chart"></i>Data Exploration</li>
-          <li><i class="fa-solid fa-lightbulb"></i>Data Interpretation</li>
-          <li><i class="fa-solid fa-gauge-high"></i>Dashboard & Reporting</li>
-          <li><i class="fa-solid fa-database"></i>Database & SQL</li>
-          <li><i class="fa-solid fa-calculator"></i>Statistical Analysis</li>
-        </ul>
+  <!-- ============ CERTIFICATIONS ============ -->
+  <section class="panel panel--light" id="certifications">
+    <div class="panel-head panel-head--row">
+      <div>
+        <p class="mono label">05 / Things I've learned</p>
+        <h2 class="title reveal">Certifications<span class="dot">.</span></h2>
       </div>
-
-      <div class="skill-col reveal">
-        <h4>SYSTEMS & DEVELOPMENT</h4><hr>
-        <ul>
-          <li><i class="fa-solid fa-code"></i>Web Development</li>
-          <li><i class="fa-solid fa-layer-group"></i>Application Development</li>
-          <li><i class="fa-solid fa-database"></i>Database Management</li>
-          <li><i class="fa-solid fa-gears"></i>System Integration</li>
-          <li><i class="fa-solid fa-code-branch"></i>Version Control</li>
-          <li><i class="fa-solid fa-server"></i>Backend Development</li>
-          <li><i class="fa-solid fa-mobile-screen"></i>Responsive Interfaces</li>
-        </ul>
-      </div>
-
-      <div class="skill-col reveal">
-        <h4>UI / UX</h4><hr>
-        <ul>
-          <li><i class="fa-solid fa-pen-ruler"></i>Interface Design</li>
-          <li><i class="fa-solid fa-shapes"></i>Prototyping</li>
-          <li><i class="fa-solid fa-route"></i>User Flows</li>
-          <li><i class="fa-solid fa-sitemap"></i>Information Structure</li>
-          <li><i class="fa-solid fa-eye"></i>Usability</li>
-          <li><i class="fa-brands fa-figma"></i>Design Prototyping</li>
-        </ul>
-      </div>
-
-      <div class="skill-col reveal">
-        <h4>RESEARCH & DOCUMENTATION</h4><hr>
-        <ul>
-          <li><i class="fa-solid fa-magnifying-glass"></i>Research</li>
-          <li><i class="fa-solid fa-file-lines"></i>Technical Documentation</li>
-          <li><i class="fa-solid fa-folder-open"></i>Project Documentation</li>
-          <li><i class="fa-solid fa-chart-column"></i>Analytical Reporting</li>
-          <li><i class="fa-solid fa-display"></i>Presentation</li>
-          <li><i class="fa-solid fa-book-open"></i>Data Storytelling</li>
-        </ul>
-      </div>
-
-      <div class="skill-col reveal">
-        <h4>COLLABORATION</h4><hr>
-        <ul>
-          <li><i class="fa-solid fa-users"></i>Team Leadership</li>
-          <li><i class="fa-solid fa-clipboard-list"></i>Project Coordination</li>
-          <li><i class="fa-solid fa-list-check"></i>Task Management</li>
-          <li><i class="fa-solid fa-comments"></i>Communication</li>
-          <li><i class="fa-solid fa-handshake"></i>Collaboration</li>
-          <li><i class="fa-solid fa-puzzle-piece"></i>Problem Solving</li>
-          <li><i class="fa-solid fa-arrows-rotate"></i>Adaptability</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-  <!-- ============ JOURNEY — 3-CATEGORY EDITORIAL GRID ============ -->
-  <section class="section" id="journey">
-    <div class="wrap">
-      <p class="section-label reveal">04 / JOURNEY</p>
-      <h2 class="section-title reveal">THINGS I'VE BUILT,<br>LEARNED &amp; LED</h2>
-      <p class="journey-intro reveal">
-        A collection of milestones, experiences, and work that shaped how I approach
-        data, design, technology, and people.
-      </p>
-
-      <div class="journey-grid" id="journeyGrid">
-        <!-- populated by script.js -->
+      <div class="carousel-ctl">
+        <span class="mono" id="certCount" aria-live="polite">01 / 14</span>
+        <button class="arrow" id="certPrev" type="button" aria-label="Previous certificates">←</button>
+        <button class="arrow" id="certNext" type="button" aria-label="Next certificates">→</button>
       </div>
     </div>
+    <ul class="cert-track" id="certTrack" tabindex="0" aria-label="Certifications carousel — use arrow keys or swipe"></ul>
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section class="section section--navy" id="contact">
-    <div class="wrap contact-wrap">
-      <h2 class="contact-title reveal">LET'S TURN IDEAS<br>INTO SOMETHING USEFUL.</h2>
-
-      <div class="availability reveal">
-        <span class="availability-badge">
-          <span class="availability-dot"></span>
-          OPEN TO OPPORTUNITIES
-        </span>
-        <p class="availability-label mono-label">AVAILABLE FOR</p>
-        <div class="availability-tags">
-          <span class="tag">Internships</span>
-          <span class="tag">Collaborations</span>
-          <span class="tag">Project Opportunities</span>
-        </div>
-        <p class="availability-question">
-          Interested in working on projects involving data, technology, design, or digital solutions?
-        </p>
+  <section class="panel panel--wine contact" id="contact">
+    <p class="mono label">06 / Contact</p>
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-title reveal">Let's talk<span class="dot">.</span></h2>
+        <p class="contact-text reveal">Got a project, an idea, or an opportunity? I'd love to hear about it.</p>
+        <p class="avail avail--dark reveal"><span class="avail-dot" aria-hidden="true"></span>Open to internship opportunities</p>
       </div>
-
-      <div class="contact-grid reveal">
-        <div>
-          <p class="contact-name">KIMBERLY G. URGE</p>
-          <p class="mono-label">BSIT — BUSINESS ANALYTICS</p>
-        </div>
-        <div class="contact-links">
-          <a href="mailto:kimberlyurgeee@gmail.com">EMAIL →</a>
-          <a href="https://github.com/kimeyahguia" target="_blank" rel="noopener">GITHUB →</a>
-          <a href="https://www.linkedin.com/in/kimberly-urge" target="_blank" rel="noopener">LINKEDIN →</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="mono-label">© <span id="year"></span> KIMBERLY G. URGE</p>
-        <p class="mono-label">DATA • DESIGN • DIRECTION</p>
+      <div class="contact-card reveal">
+        <p class="mono label">Reach me</p>
+        <ul>
+          <li><a href="mailto:kimberlyurgeee@gmail.com"><span class="mono">Email</span>kimberlyurgeee@gmail.com</a></li>
+          <li><a href="https://github.com/kimeyahguia" target="_blank" rel="noopener"><span class="mono">GitHub</span>github.com/kimeyahguia</a></li>
+          <li><a href="https://www.linkedin.com/in/kimberly-urge/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span>linkedin.com/in/kimberly-urge</a></li>
+        </ul>
       </div>
     </div>
+    <footer class="foot">
+      <span class="mono">© <span id="year"></span> Kimberly G. Urge</span>
+      <span class="mono">Data • Design • Direction</span>
+    </footer>
   </section>
 
 </main>
 
-<!-- ============ PROJECT CAROUSEL OVERLAY ============ -->
-<div class="overlay" id="carouselOverlay" aria-hidden="true">
-  <div class="overlay-panel carousel-panel" role="dialog" aria-modal="true" aria-label="More projects">
-    <button class="overlay-close" id="carouselClose" aria-label="Close">✕</button>
-
-    <p class="mono-label carousel-index" id="carouselIndex">01 / 01</p>
-
-    <div class="carousel-image">
-      <img id="carouselImg" src="" alt="">
-    </div>
-
-    <div class="carousel-info">
-      <p class="mono-label" id="carouselYear"></p>
-      <h3 id="carouselTitle"></h3>
-      <p class="project-cat" id="carouselCat"></p>
-      <p class="project-desc" id="carouselDesc"></p>
-      <button class="text-btn" id="carouselDetailsBtn" type="button">VIEW DETAILS →</button>
-    </div>
-
-    <div class="carousel-nav">
-      <button id="carouselPrev" aria-label="Previous project">←</button>
-      <button id="carouselNext" aria-label="Next project">→</button>
-    </div>
-  </div>
-</div>
-
 <!-- ============ PROJECT DETAIL MODAL ============ -->
-<div class="overlay" id="projectModal" aria-hidden="true">
-  <div class="overlay-panel modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="overlay-close" id="modalClose" aria-label="Close">✕</button>
-
-    <div class="modal-media">
-      <img id="modalImg" src="" alt="">
-      <div class="modal-media-nav" id="modalMediaNav">
-        <button id="modalImgPrev" aria-label="Previous image">←</button>
-        <span class="mono-label" id="modalImgIndex">01 / 01</span>
-        <button id="modalImgNext" aria-label="Next image">→</button>
+<div class="modal" id="projectModal" aria-hidden="true">
+  <div class="modal-panel modal-panel--split" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="modal-close" type="button" aria-label="Close">✕</button>
+    <div class="pm-media">
+      <div class="pm-stage" id="pmMock"></div>
+      <div class="pm-nav" id="pmNav" hidden>
+        <button type="button" id="pmPrev" aria-label="Previous image">←</button>
+        <span class="mono" id="pmCount"></span>
+        <button type="button" id="pmNext" aria-label="Next image">→</button>
       </div>
     </div>
-
-    <div class="modal-body">
-      <p class="mono-label" id="modalMeta"></p>
-      <h3 id="modalTitle"></h3>
-      <p class="project-cat" id="modalCat"></p>
-
-      <div class="modal-section">
-        <p class="mono-label">OVERVIEW</p>
-        <p id="modalOverview"></p>
-      </div>
-      <div class="modal-section">
-        <p class="mono-label">MY ROLE</p>
-        <p id="modalRole"></p>
-      </div>
-      <div class="modal-section">
-        <p class="mono-label">PROBLEM</p>
-        <p id="modalProblem"></p>
-      </div>
-      <div class="modal-section">
-        <p class="mono-label">APPROACH</p>
-        <p id="modalApproach"></p>
-      </div>
-      <div class="modal-section">
-        <p class="mono-label">TOOLS</p>
-        <p id="modalTools"></p>
-      </div>
-      <div class="modal-section">
-        <p class="mono-label">OUTPUT</p>
-        <p id="modalOutput"></p>
-      </div>
-      <div class="modal-section">
-        <p class="mono-label">LEARNINGS</p>
-        <p id="modalLearning"></p>
-      </div>
+    <div class="pm-body">
+      <p class="mono" id="pmMeta"></p>
+      <h3 id="pmTitle"></h3>
+      <p class="pm-tag" id="pmTag"></p>
+      <p id="pmSummary"></p>
+      <div id="pmRoleWrap"><p class="mono">My role</p><p id="pmRole"></p></div>
+      <div id="pmContribWrap"><p class="mono" id="pmContribLabel">My contributions</p><ul class="dash-list" id="pmContrib"></ul></div>
+      <div id="pmStackWrap"><p class="mono">Tech stack</p><ul class="chips chips--dark" id="pmStack"></ul></div>
     </div>
   </div>
 </div>
 
-<!-- ============ JOURNEY MODAL — landscape editorial spread ============ -->
-<div class="overlay" id="journeyModal" aria-hidden="true">
-  <div class="overlay-panel journey-panel" role="dialog" aria-modal="true" aria-labelledby="journeyModalTitle">
+<!-- ============ ALL PROJECTS MODAL ============ -->
+<div class="modal" id="allProjectsModal" aria-hidden="true">
+  <div class="modal-panel modal-panel--wide" role="dialog" aria-modal="true" aria-labelledby="apTitle">
+    <button class="modal-close" type="button" aria-label="Close">✕</button>
+    <p class="mono label">All projects</p>
+    <h3 id="apTitle" class="modal-title">Project gallery<span class="dot">.</span></h3>
+    <div id="allProjects" class="project-grid project-grid--modal"></div>
+  </div>
+</div>
 
-    <div class="journey-modal-header">
-      <p class="mono-label" id="journeyModalCategory"></p>
-      <button class="overlay-close" id="journeyModalClose" aria-label="Close">✕</button>
-    </div>
+<!-- ============ ALL SKILLS MODAL ============ -->
+<div class="modal" id="skillsModal" aria-hidden="true">
+  <div class="modal-panel modal-panel--wide" role="dialog" aria-modal="true" aria-labelledby="skTitle">
+    <button class="modal-close" type="button" aria-label="Close">✕</button>
+    <p class="mono label">Complete toolkit</p>
+    <h3 id="skTitle" class="modal-title">All skills<span class="dot">.</span></h3>
+    <div id="allSkills" class="skill-groups"></div>
+  </div>
+</div>
 
-    <div class="journey-modal-body">
-
-      <div class="journey-modal-media">
-        <img id="journeyModalImg" src="" alt="">
-        <div class="journey-modal-nav journey-modal-nav--mobile">
-          <button id="journeyPrevMobile" aria-label="Previous">←</button>
-          <span class="mono-label" id="journeyIndexMobile">01 / 01</span>
-          <button id="journeyNextMobile" aria-label="Next">→</button>
-        </div>
-      </div>
-
-      <div class="journey-modal-info">
-        <h3 id="journeyModalTitle"></h3>
-        <p class="project-cat" id="journeyModalSubtitle"></p>
-
-        <div class="journey-field" id="journeyFieldOrg">
-          <p class="mono-label" id="journeyFieldOrgLabel">ISSUED BY</p>
-          <p id="journeyModalOrg"></p>
-        </div>
-
-        <div class="journey-field">
-          <p class="mono-label">YEAR</p>
-          <p id="journeyModalYear"></p>
-        </div>
-
-        <div class="journey-field">
-          <p class="mono-label">DESCRIPTION</p>
-          <p id="journeyModalDesc"></p>
-        </div>
-
-        <div class="journey-field" id="journeyFieldList">
-          <p class="mono-label" id="journeyFieldListLabel">KEY CONTRIBUTIONS</p>
-          <ul id="journeyModalList"></ul>
-        </div>
-
-        <a class="text-btn journey-view-project" id="journeyViewProject" href="#work" style="display:none;">VIEW PROJECT →</a>
-
-        <div class="journey-modal-nav journey-modal-nav--desktop">
-          <button id="journeyPrevDesktop" aria-label="Previous">←</button>
-          <span class="mono-label" id="journeyIndexDesktop">01 / 01</span>
-          <button id="journeyNextDesktop" aria-label="Next">→</button>
-        </div>
-      </div>
-
-    </div>
+<!-- ============ CERTIFICATE MODAL ============ -->
+<div class="modal" id="certModal" aria-hidden="true">
+  <div class="modal-panel modal-panel--cert" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <button class="modal-close" type="button" aria-label="Close">✕</button>
+    <div class="cm-frame" id="cmImage"></div>
+    <h3 class="cm-title" id="cmTitle"></h3>
+    <p class="mono" id="cmMeta"></p>
   </div>
 </div>
 
